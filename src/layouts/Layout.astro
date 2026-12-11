@@ -11,8 +11,8 @@ export interface Props {
 }
 
 const {
-  title = "Credit Check",
-  description = "Online credit check - re you looking to do a credit check on yourself? Get an online credit report, visit our site for more info.",
+  title = "ITC Credit Check Online",
+  description = "See exactly where the problems are on your credit profile. This will help you to determine the areas where you can improve your status.",
   noindex = false,
 } = Astro.props;
 
@@ -27,9 +27,13 @@ const {
 		{noindex && <meta name="robots" content="noindex" />}	
 		<link rel="icon" type="image/png" href="/img/favicon.png?v=2" />
 	</head>
-	<body>
+	<body class="flex min-h-screen flex-col">
 		<Header />
-		<slot />
+
+		<main class="flex-1">
+			<slot />
+		</main>
+
 		<Footer />
 	</body>
 </html>
