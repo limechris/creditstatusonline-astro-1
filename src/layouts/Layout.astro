@@ -25,9 +25,9 @@ const {
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		{noindex && <meta name="robots" content="noindex" />}	
-		<link rel="icon" type="image/png" href="/img/favicon.png" />
+		<link rel="icon" type="image/png" href="/img/favicon.png?v=2" />
 	</head>
-	<body class="min-h-screen flex flex-col">
+	<body>
 		<Header />
 		<slot />
 		<Footer />

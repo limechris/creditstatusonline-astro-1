@@ -1,13 +1,122 @@
-<!-- Footer -->
-<footer class="bg-[#0E3348] text-white">
-    <div class="mx-auto max-w-[1060px] px-6 py-12">
+<footer class="bg-[#0E3043] py-7 text-white">
+    <div class="mx-auto flex max-w-[1060px] flex-col items-center justify-between gap-4 px-6 lg:flex-row">
+
         <!-- Copyright -->
-        <div 
-            class="
-                text-center text-sm text-white
-            "
+        <p class="text-center text-base">
+            Copyright 2024, ITC Credit Check Online
+        </p>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+            id="footer-toggle"
+            type="button"
+            class="mx-auto cursor-pointer lg:hidden"
+            aria-label="Open navigation"
+            aria-controls="mobile-footer-nav"
+            aria-expanded="false"
         >
-            © {new Date().getFullYear()} Credit Check Online. All rights reserved.
-        </div>
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+                />
+            </svg>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:block">
+            <ul class="flex items-center gap-8 text-base">
+                <li><a href="/disclaimer">Disclaimer</a></li>
+                <li><a href="/privacy">Privacy Policy</a></li>
+                <li><a href="/terms">Terms and Conditions</a></li>
+                <li><a href="/contact">Contact Us</a></li>
+            </ul>
+        </nav>
+
     </div>
+
+    <!-- Dark Overlay -->
+    <div
+        id="footer-overlay"
+        class="invisible fixed inset-0 z-40 bg-black/50 opacity-0 transition-all duration-300 lg:hidden"
+    ></div>
+
+    <!-- Mobile Sliding Navigation -->
+    <nav
+        id="mobile-footer-nav"
+        aria-label="Mobile footer navigation"
+        inert
+        class="fixed right-0 top-0 z-50 h-dvh w-[280px] max-w-[85vw] translate-x-full bg-[#0E3043] p-6 shadow-xl transition-transform duration-300 ease-in-out lg:hidden"
+    >
+        <!-- Close Button -->
+        <div class="mb-8 flex justify-end">
+            <button
+            id="footer-close"
+            type="button"
+            class="cursor-pointer"
+            aria-label="Close navigation"
+            >
+            <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+                />
+            </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Links -->
+        <ul class="flex flex-col gap-6 text-base">
+            <li><a href="/disclaimer">Disclaimer</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms and Conditions</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+        </ul>
+    </nav>
 </footer>
+
+<script is:inline>
+    const toggle = document.getElementById('footer-toggle');
+    const close = document.getElementById('footer-close');
+    const nav = document.getElementById('mobile-footer-nav');
+    const overlay = document.getElementById('footer-overlay');
+
+    function openMenu() {
+        nav?.removeAttribute('inert');
+        nav?.classList.remove('translate-x-full');
+        overlay?.classList.remove('invisible', 'opacity-0');
+        overlay?.classList.add('opacity-100');
+        document.body.classList.add('overflow-hidden');
+        toggle?.setAttribute('aria-expanded', 'true');
+        close?.focus();
+    }
+
+    function closeMenu() {
+        nav?.classList.add('translate-x-full');
+        nav?.setAttribute('inert', '');
+        overlay?.classList.add('invisible', 'opacity-0');
+        overlay?.classList.remove('opacity-100');
+        document.body.classList.remove('overflow-hidden');
+        toggle?.setAttribute('aria-expanded', 'false');
+        toggle?.focus();
+    }
+
+    toggle?.addEventListener('click', openMenu);
+    close?.addEventListener('click', closeMenu);
+    overlay?.addEventListener('click', closeMenu);
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+            closeMenu();
+        }
+    });
+
+    window.matchMedia('(min-width: 1024px)')
+    .addEventListener('change', (event) => {
+        if (event.matches) closeMenu();
+    });
+</script>

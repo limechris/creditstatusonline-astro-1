@@ -1,0 +1,21 @@
+---
+const { title = "ITC Credit Check Online" } = Astro.props;
+---
+
+<section
+  	class="
+  		relative overflow-hidden 
+		text-white 
+		bg-cover bg-center bg-[linear-gradient(40deg,rgba(38,144,218,0.95)_0%,rgba(54,216,222,0.95)_100%),url('/img/home-background.jpg')] bg-no-repeat
+	"
+>
+	<!-- Background image -->
+	<div class="absolute inset-0"></div>
+
+	<!-- Content -->
+	<div class="relative max-w-[1080px] mx-auto px-6 pt-12 pb-12">
+		<h1 class="mb-4 text-4xl font-light md:text-5xl">
+			{title}
+		</h1>
+  	</div>
+</section>
